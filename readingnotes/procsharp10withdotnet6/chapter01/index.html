@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+    <!-- so meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <meta name="description" content=".NET生态演进与版本策略.NET Framework(Windows专有) .NET从出生一直到现在都存在的版本，版本号停留在4.X。  .NET Core(1.0 ~ 3.1) Windows、Linux、macOS跨平台的.NET。为什么没有4.0呢？因为怕和.NET Framework 4.X版本混淆。  现代.NET(.NET 5+) 跨平台的.NET，也是现代.NET的版本。.NET">
+<meta property="og:type" content="article">
+<meta property="og:title" content="C# 和 .NET 6 简介">
+<meta property="og:url" content="http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/index.html">
+<meta property="og:site_name" content="Real焜">
+<meta property="og:description" content=".NET生态演进与版本策略.NET Framework(Windows专有) .NET从出生一直到现在都存在的版本，版本号停留在4.X。  .NET Core(1.0 ~ 3.1) Windows、Linux、macOS跨平台的.NET。为什么没有4.0呢？因为怕和.NET Framework 4.X版本混淆。  现代.NET(.NET 5+) 跨平台的.NET，也是现代.NET的版本。.NET">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-24T10:18:27.000Z">
+<meta property="article:modified_time" content="2026-12-24T14:31:24.064Z">
+<meta property="article:author" content="Bill.K.Tsui">
+<meta property="article:tag" content=".NET 6">
+<meta property="article:tag" content="C#">
+<meta property="article:tag" content="Pro C# 10 with .NET 6">
+<meta property="article:tag" content="读书笔记">
+<meta name="twitter:card" content="summary">
+    
+    
+      
+        
+          <link rel="shortcut icon" href="/images/favicon.ico">
+        
+      
+      
+        
+          <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
+        
+      
+      
+        
+          <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+        
+      
+    
+    <!-- title -->
+    <title>C# 和 .NET 6 简介</title>
+    <!-- async scripts -->
+    <!-- Google Analytics -->
+
+
+    <!-- Umami Analytics -->
+
+
+    <!-- styles -->
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    <!-- persian styles -->
+    
+    <!-- rss -->
+    
+    
+	<!-- mathjax -->
+	
+		<script type="text/x-mathjax-config">
+		  MathJax.Hub.Config({
+			tex2jax: {
+			  skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+			  inlineMath: [['$','$']]
+			}
+		  });
+		</script>
+		<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML' async></script>
+	
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="max-width mx-auto px3 ltr">
+    
+      <div id="header-post">
+  <a id="menu-icon" href="#" aria-label="目录"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <a id="menu-icon-tablet" href="#" aria-label="目录"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <a id="top-icon-tablet" href="#" aria-label="顶部" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa-solid fa-chevron-up fa-lg"></i></a>
+  <span id="menu">
+    <span id="nav">
+      <ul>
+        <!--
+       --><li><a href="/">首页</a></li><!--
+     --><!--
+       --><li><a href="/category/">分类</a></li><!--
+     --><!--
+       --><li><a href="/archives/">归档</a></li><!--
+     --><!--
+       --><li><a href="/tag">标签</a></li><!--
+     --><!--
+       --><li><a href="/404/">公益页面</a></li><!--
+     --><!--
+       --><li><a href="/search/">搜索</a></li><!--
+     -->
+      </ul>
+    </span>
+    <br/>
+    <span id="actions">
+      <ul>
+        
+        
+        <li><a class="icon" aria-label="下一篇" href="/readingnotes/procsharp10withdotnet6/procsharp10withdotnet6/"><i class="fa-solid fa-chevron-right" aria-hidden="true" onmouseover="$('#i-next').toggle();" onmouseout="$('#i-next').toggle();"></i></a></li>
+        
+        <li><a class="icon" aria-label="返回顶部" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up" aria-hidden="true" onmouseover="$('#i-top').toggle();" onmouseout="$('#i-top').toggle();"></i></a></li>
+        <li><a class="icon" aria-label="分享文章" href="#"><i class="fa-solid fa-share-alt" aria-hidden="true" onmouseover="$('#i-share').toggle();" onmouseout="$('#i-share').toggle();" onclick="$('#share').toggle();return false;"></i></a></li>
+      </ul>
+      <span id="i-prev" class="info" style="display:none;">上一篇</span>
+      <span id="i-next" class="info" style="display:none;">下一篇</span>
+      <span id="i-top" class="info" style="display:none;">返回顶部</span>
+      <span id="i-share" class="info" style="display:none;">分享文章</span>
+    </span>
+    <br/>
+    <div id="share" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&text=C# 和 .NET 6 简介"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&title=C# 和 .NET 6 简介"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&is_video=false&description=C# 和 .NET 6 简介"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=C# 和 .NET 6 简介&body=Check out this article: http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&title=C# 和 .NET 6 简介"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&title=C# 和 .NET 6 简介"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&title=C# 和 .NET 6 简介"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&title=C# 和 .NET 6 简介"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&name=C# 和 .NET 6 简介&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&t=C# 和 .NET 6 简介"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+    
+    
+      <div id="toc">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#NET%E7%94%9F%E6%80%81%E6%BC%94%E8%BF%9B%E4%B8%8E%E7%89%88%E6%9C%AC%E7%AD%96%E7%95%A5"><span class="toc-number">1.</span> <span class="toc-text">.NET生态演进与版本策略</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#NET-Framework-Windows%E4%B8%93%E6%9C%89"><span class="toc-number">1.1.</span> <span class="toc-text">.NET Framework(Windows专有)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#NET-Core-1-0-3-1"><span class="toc-number">1.2.</span> <span class="toc-text">.NET Core(1.0 ~ 3.1)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%8E%B0%E4%BB%A3-NET-NET-5"><span class="toc-number">1.3.</span> <span class="toc-text">现代.NET(.NET 5+)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#NET%E5%8F%91%E5%B8%83%E5%91%A8%E6%9C%9F"><span class="toc-number">2.</span> <span class="toc-text">.NET发布周期</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#NET%E4%B8%89%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5-CLR-CTS-CLS"><span class="toc-number">3.</span> <span class="toc-text">.NET三大核心概念(CLR&#x2F;CTS&#x2F;CLS)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#CLR-Common-Language-Runtime%EF%BC%8C%E5%85%AC%E5%85%B1%E8%AF%AD%E8%A8%80%E8%BF%90%E8%A1%8C%E6%97%B6"><span class="toc-number">3.1.</span> <span class="toc-text">CLR(Common Language Runtime，公共语言运行时)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#CTS-Common-Type-System%EF%BC%8C%E5%85%AC%E5%85%B1%E7%B1%BB%E5%9E%8B%E7%B3%BB%E7%BB%9F"><span class="toc-number">3.2.</span> <span class="toc-text">CTS(Common Type System，公共类型系统)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#CLS-Common-Language-Specification%EF%BC%8C%E5%85%AC%E5%85%B1%E8%AF%AD%E8%A8%80%E8%A7%84%E8%8C%83"><span class="toc-number">3.3.</span> <span class="toc-text">CLS(Common Language Specification，公共语言规范)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A8%8B%E5%BA%8F%E9%9B%86%E4%B8%8E%E6%89%A7%E8%A1%8C-%E6%BA%90%E7%A0%81-%E2%86%92-%E7%A8%8B%E5%BA%8F%E9%9B%86-%E2%86%92-%E6%9C%AC%E5%9C%B0%E4%BB%A3%E7%A0%81"><span class="toc-number">4.</span> <span class="toc-text">程序集与执行(源码 → 程序集 → 本地代码)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#BCL%E4%B8%8E%E5%B7%A5%E5%85%B7"><span class="toc-number">5.</span> <span class="toc-text">BCL与工具</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#BCL%EF%BC%88Base-Class-Library%EF%BC%89"><span class="toc-number">5.1.</span> <span class="toc-text">BCL（Base Class Library）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A8%8B%E5%BA%8F%E9%9B%86%E6%9F%A5%E7%9C%8B%E5%B7%A5%E5%85%B7"><span class="toc-number">5.2.</span> <span class="toc-text">程序集查看工具</span></a></li></ol></li></ol>
+      </div>
+    
+  </span>
+</div>
+
+    
+    <div class="content index py4 ">
+        
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+  <header>
+    
+    <h1 class="posttitle p-name" itemprop="name headline">
+        C# 和 .NET 6 简介
+    </h1>
+
+
+
+    <div class="meta">
+      <span class="author p-author h-card" itemprop="author" itemscope itemtype="http://schema.org/Person">
+        <span class="p-name" itemprop="name">Bill.K.Tsui</span>
+      </span>
+      
+    <div class="postdate">
+      
+        <time datetime="2026-12-24T10:18:27.000Z" class="dt-published" itemprop="datePublished">2026-12-24</time>
+        
+      
+    </div>
+
+
+      
+    <div class="article-category">
+        <i class="fa-solid fa-archive"></i>
+        <a class="category-link" href="/category/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记</a>
+    </div>
+
+
+      
+    <div class="article-tag">
+        <i class="fa-solid fa-tag"></i>
+        <a class="p-category" href="/tag/NET-6/" rel="tag">.NET 6</a>, <a class="p-category" href="/tag/C/" rel="tag">C#</a>, <a class="p-category" href="/tag/Pro-C-10-with-NET-6/" rel="tag">Pro C# 10 with .NET 6</a>, <a class="p-category" href="/tag/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/" rel="tag">读书笔记</a>
+    </div>
+
+
+    </div>
+  </header>
+  
+
+  <div class="content e-content" itemprop="articleBody">
+    <h2 id="NET生态演进与版本策略"><a href="#NET生态演进与版本策略" class="headerlink" title=".NET生态演进与版本策略"></a>.NET生态演进与版本策略</h2><h3 id="NET-Framework-Windows专有"><a href="#NET-Framework-Windows专有" class="headerlink" title=".NET Framework(Windows专有)"></a>.NET Framework(Windows专有)</h3><blockquote>
+<p>.NET从出生一直到现在都存在的版本，版本号停留在4.X。</p>
+</blockquote>
+<h3 id="NET-Core-1-0-3-1"><a href="#NET-Core-1-0-3-1" class="headerlink" title=".NET Core(1.0 ~ 3.1)"></a>.NET Core(1.0 ~ 3.1)</h3><blockquote>
+<p>Windows、Linux、macOS跨平台的.NET。为什么没有4.0呢？因为怕和.NET Framework 4.X版本混淆。</p>
+</blockquote>
+<h3 id="现代-NET-NET-5"><a href="#现代-NET-NET-5" class="headerlink" title="现代.NET(.NET 5+)"></a>现代.NET(.NET 5+)</h3><blockquote>
+<p>跨平台的.NET，也是现代.NET的版本。.NET 6是现代.NET的鼻祖，有着大量现代语法与改进。</p>
+</blockquote>
+<p> 虽然说现代.NET跨平台了，但是UI没有统一的跨平台组件。微软旗下的UI框架太多来，并且MAUI现在形式还不明朗，</p>
+<h2 id="NET发布周期"><a href="#NET发布周期" class="headerlink" title=".NET发布周期"></a>.NET发布周期</h2><p>每年11月发布一次，<strong>LTS</strong>为长期支持版本(3年),版本号偶数结尾，比如.NET 8。与之对应的是<strong>STS</strong>，版本号奇数结尾。<strong>STS</strong> 是 <strong>Standard Term Support</strong> 的缩写，2年支持周期。具体的发布时间点和结束时间点，可以参考<a target="_blank" rel="noopener" href="https://dotnet.microsoft.com/en-us/platform/support/policy"><em>这个</em></a>官方的支持政策页面。</p>
+<h2 id="NET三大核心概念-CLR-CTS-CLS"><a href="#NET三大核心概念-CLR-CTS-CLS" class="headerlink" title=".NET三大核心概念(CLR&#x2F;CTS&#x2F;CLS)"></a>.NET三大核心概念(CLR&#x2F;CTS&#x2F;CLS)</h2><h3 id="CLR-Common-Language-Runtime，公共语言运行时"><a href="#CLR-Common-Language-Runtime，公共语言运行时" class="headerlink" title="CLR(Common Language Runtime，公共语言运行时)"></a>CLR(Common Language Runtime，公共语言运行时)</h3><blockquote>
+<p>既然名字叫公共，那么必然不止一个语言用。C#、VB.NET、F#都运行在这上面。编译器把特定语言编译成IL和MetaData，CLR负责检查、加载、运行，把IL编译成当前CPU能执行的机器码。CLR管理下运行的代码叫托管代码，反之就是非托管代码。</p>
+</blockquote>
+<h3 id="CTS-Common-Type-System，公共类型系统"><a href="#CTS-Common-Type-System，公共类型系统" class="headerlink" title="CTS(Common Type System，公共类型系统)"></a>CTS(Common Type System，公共类型系统)</h3><blockquote>
+<p>既然都叫公共了，那肯定都是好几个语言都用这一个类型系统。比如C#的int和VB的Integer，对应的CTS类型就是System.Int32。</p>
+</blockquote>
+<p>下表就是C#和VB的原始数据类型对应的CTS类型。如果是学C语言入门编程的，看到SByte会觉得有点别扭，因为按照C语言的语言惯性，应该是Byte对应有符号，Unsigned Byte(UByte)对应无符号。</p>
+<table>
+<thead>
+<tr>
+<th align="left">CTS &#x2F; .NET 类型</th>
+<th align="left">VB.NET 关键字</th>
+<th align="left">C# 关键字</th>
+<th align="left">字节大小 &#x2F; 特性说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">System.Boolean</td>
+<td align="left">Boolean</td>
+<td align="left">bool</td>
+<td align="left">逻辑值（True &#x2F; False）</td>
+</tr>
+<tr>
+<td align="left">System.Byte</td>
+<td align="left">Byte</td>
+<td align="left">byte</td>
+<td align="left">1 字节无符号整数（0 ~ 255）</td>
+</tr>
+<tr>
+<td align="left">System.SByte</td>
+<td align="left">SByte</td>
+<td align="left">sbyte</td>
+<td align="left">1 字节有符号整数（-128 ~ 127，非 CLS 兼容）</td>
+</tr>
+<tr>
+<td align="left">System.Int16</td>
+<td align="left">Short</td>
+<td align="left">short</td>
+<td align="left">2 字节有符号整数</td>
+</tr>
+<tr>
+<td align="left">System.UInt16</td>
+<td align="left">UShort</td>
+<td align="left">ushort</td>
+<td align="left">2 字节无符号整数（非 CLS 兼容）</td>
+</tr>
+<tr>
+<td align="left">System.Int32</td>
+<td align="left">Integer</td>
+<td align="left">int</td>
+<td align="left">4 字节有符号整数</td>
+</tr>
+<tr>
+<td align="left">System.UInt32</td>
+<td align="left">UInteger</td>
+<td align="left">uint</td>
+<td align="left">4 字节无符号整数（非 CLS 兼容）</td>
+</tr>
+<tr>
+<td align="left">System.Int64</td>
+<td align="left">Long</td>
+<td align="left">long</td>
+<td align="left">8 字节有符号整数</td>
+</tr>
+<tr>
+<td align="left">System.UInt64</td>
+<td align="left">ULong</td>
+<td align="left">ulong</td>
+<td align="left">8 字节无符号整数（非 CLS 兼容）</td>
+</tr>
+<tr>
+<td align="left">System.IntPtr</td>
+<td align="left">IntPtr</td>
+<td align="left">nint</td>
+<td align="left">平台相关的原生有符号整数（32位占4字节，64位占8字节）</td>
+</tr>
+<tr>
+<td align="left">System.UIntPtr</td>
+<td align="left">UIntPtr</td>
+<td align="left">nuint</td>
+<td align="left">平台相关的原生无符号整数（非 CLS 兼容）</td>
+</tr>
+<tr>
+<td align="left">System.Single</td>
+<td align="left">Single</td>
+<td align="left">float</td>
+<td align="left">4 字节单精度浮点数</td>
+</tr>
+<tr>
+<td align="left">System.Double</td>
+<td align="left">Double</td>
+<td align="left">double</td>
+<td align="left">8 字节双精度浮点数</td>
+</tr>
+<tr>
+<td align="left">System.Decimal</td>
+<td align="left">Decimal</td>
+<td align="left">decimal</td>
+<td align="left">16 字节高精度十进制数</td>
+</tr>
+<tr>
+<td align="left">System.Char</td>
+<td align="left">Char</td>
+<td align="left">char</td>
+<td align="left">2 字节 UTF-16 字符</td>
+</tr>
+<tr>
+<td align="left">System.String</td>
+<td align="left">String</td>
+<td align="left">string</td>
+<td align="left">引用类型，不可变 UTF-16 字符串</td>
+</tr>
+<tr>
+<td align="left">System.Object</td>
+<td align="left">Object</td>
+<td align="left">object</td>
+<td align="left">引用类型，所有 CTS 类型的基类</td>
+</tr>
+<tr>
+<td align="left">System.DateTime</td>
+<td align="left">Date</td>
+<td align="left">DateTime</td>
+<td align="left">8 字节日期和时间（VB 有专属关键字 Date）</td>
+</tr>
+</tbody></table>
+<h3 id="CLS-Common-Language-Specification，公共语言规范"><a href="#CLS-Common-Language-Specification，公共语言规范" class="headerlink" title="CLS(Common Language Specification，公共语言规范)"></a>CLS(Common Language Specification，公共语言规范)</h3><blockquote>
+<p>定义了一套最小公共语言规范，只要你的编程语言满足这个规范，就可以运行在.NET上。  </p>
+</blockquote>
+<p>有些数据类型不属于CLS但属于CTS，比如<strong>System.UInt32</strong>。因为早期的VB.NET没有无符号整数类型，为了兼容这种才这么设计的。如果你暴露了一个非CLS的类型作为方法的返回值，编译器会警告你不符合CLS规范。</p>
+<h2 id="程序集与执行-源码-→-程序集-→-本地代码"><a href="#程序集与执行-源码-→-程序集-→-本地代码" class="headerlink" title="程序集与执行(源码 → 程序集 → 本地代码)"></a>程序集与执行(源码 → 程序集 → 本地代码)</h2><p><strong>Assembly</strong>：编译器生成的.dll文件。虽然这个.dll后缀和Windows操作系统里面的动态链接库文件后缀一模一样，但是文件格式是完全不一样的。dll文件内容包括</p>
+<ol>
+<li>CIL：Common Intermediate Language&#x2F;公共中间语言。与具体 CPU 架构无关的中间指令集（旧称 MSIL）。</li>
+<li>MetaData：完整描述程序集内部定义和外部引用的类型、成员及签名，使 .NET 摆脱早期 COM 对注册表的依赖，并支撑反射与智能感知。</li>
+<li>程序集清单（Manifest）：记录程序集名称、版本号、区域性及依赖列表。</li>
+</ol>
+<p><strong>程序如何执行</strong>：标准执行模式是运行时通过 JIT（即时编译器） 在程序执行时按需将 CIL 编译为当前平台的原生 CPU 指令并缓存。</p>
+<h2 id="BCL与工具"><a href="#BCL与工具" class="headerlink" title="BCL与工具"></a>BCL与工具</h2><h3 id="BCL（Base-Class-Library）"><a href="#BCL（Base-Class-Library）" class="headerlink" title="BCL（Base Class Library）"></a>BCL（Base Class Library）</h3><blockquote>
+<p>提供了诸多常用功能的类库，比如文件I&#x2F;O，网络通信，多线程等。这些类库通常以.dll文件的形式随.NET SDK的安装而附加。</p>
+</blockquote>
+<h3 id="程序集查看工具"><a href="#程序集查看工具" class="headerlink" title="程序集查看工具"></a>程序集查看工具</h3><blockquote>
+<p>常用的反编译&#x2F;查看工具（如ildasm.exe或开源跨平台的ILSpy）直接检视程序集内部的清单、元数据与 CIL指令，我最常用的是ILSpy。</p>
+</blockquote>
+
+  </div>
+</article>
+
+
+
+        
+          <div id="footer-post-container">
+  <div id="footer-post">
+
+    <div id="nav-footer" style="display: none">
+      <ul>
+        
+          <li><a href="/">首页</a></li>
+        
+          <li><a href="/category/">分类</a></li>
+        
+          <li><a href="/archives/">归档</a></li>
+        
+          <li><a href="/tag">标签</a></li>
+        
+          <li><a href="/404/">公益页面</a></li>
+        
+          <li><a href="/search/">搜索</a></li>
+        
+      </ul>
+    </div>
+
+    
+    
+      <div id="toc-footer" style="display: none">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#NET%E7%94%9F%E6%80%81%E6%BC%94%E8%BF%9B%E4%B8%8E%E7%89%88%E6%9C%AC%E7%AD%96%E7%95%A5"><span class="toc-number">1.</span> <span class="toc-text">.NET生态演进与版本策略</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#NET-Framework-Windows%E4%B8%93%E6%9C%89"><span class="toc-number">1.1.</span> <span class="toc-text">.NET Framework(Windows专有)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#NET-Core-1-0-3-1"><span class="toc-number">1.2.</span> <span class="toc-text">.NET Core(1.0 ~ 3.1)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%8E%B0%E4%BB%A3-NET-NET-5"><span class="toc-number">1.3.</span> <span class="toc-text">现代.NET(.NET 5+)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#NET%E5%8F%91%E5%B8%83%E5%91%A8%E6%9C%9F"><span class="toc-number">2.</span> <span class="toc-text">.NET发布周期</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#NET%E4%B8%89%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5-CLR-CTS-CLS"><span class="toc-number">3.</span> <span class="toc-text">.NET三大核心概念(CLR&#x2F;CTS&#x2F;CLS)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#CLR-Common-Language-Runtime%EF%BC%8C%E5%85%AC%E5%85%B1%E8%AF%AD%E8%A8%80%E8%BF%90%E8%A1%8C%E6%97%B6"><span class="toc-number">3.1.</span> <span class="toc-text">CLR(Common Language Runtime，公共语言运行时)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#CTS-Common-Type-System%EF%BC%8C%E5%85%AC%E5%85%B1%E7%B1%BB%E5%9E%8B%E7%B3%BB%E7%BB%9F"><span class="toc-number">3.2.</span> <span class="toc-text">CTS(Common Type System，公共类型系统)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#CLS-Common-Language-Specification%EF%BC%8C%E5%85%AC%E5%85%B1%E8%AF%AD%E8%A8%80%E8%A7%84%E8%8C%83"><span class="toc-number">3.3.</span> <span class="toc-text">CLS(Common Language Specification，公共语言规范)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A8%8B%E5%BA%8F%E9%9B%86%E4%B8%8E%E6%89%A7%E8%A1%8C-%E6%BA%90%E7%A0%81-%E2%86%92-%E7%A8%8B%E5%BA%8F%E9%9B%86-%E2%86%92-%E6%9C%AC%E5%9C%B0%E4%BB%A3%E7%A0%81"><span class="toc-number">4.</span> <span class="toc-text">程序集与执行(源码 → 程序集 → 本地代码)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#BCL%E4%B8%8E%E5%B7%A5%E5%85%B7"><span class="toc-number">5.</span> <span class="toc-text">BCL与工具</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#BCL%EF%BC%88Base-Class-Library%EF%BC%89"><span class="toc-number">5.1.</span> <span class="toc-text">BCL（Base Class Library）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A8%8B%E5%BA%8F%E9%9B%86%E6%9F%A5%E7%9C%8B%E5%B7%A5%E5%85%B7"><span class="toc-number">5.2.</span> <span class="toc-text">程序集查看工具</span></a></li></ol></li></ol>
+      </div>
+    
+
+    <div id="share-footer" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&text=C# 和 .NET 6 简介"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&title=C# 和 .NET 6 简介"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&is_video=false&description=C# 和 .NET 6 简介"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=C# 和 .NET 6 简介&body=Check out this article: http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&title=C# 和 .NET 6 简介"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&title=C# 和 .NET 6 简介"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&title=C# 和 .NET 6 简介"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&title=C# 和 .NET 6 简介"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&name=C# 和 .NET 6 简介&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=http://billtsui.cn/readingnotes/procsharp10withdotnet6/chapter01/&t=C# 和 .NET 6 简介"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+
+    <div id="actions-footer">
+        <a id="menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> 菜单</a>
+        
+          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> 目录</a>
+        
+        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> 分享</a>
+        <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> 返回顶部</a>
+    </div>
+
+  </div>
+</div>
+
+        
+        <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy;
+    
+    
+    2016-2026
+    Bill.K.Tsui
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+        <!--
+       --><li><a href="/">首页</a></li><!--
+     --><!--
+       --><li><a href="/category/">分类</a></li><!--
+     --><!--
+       --><li><a href="/archives/">归档</a></li><!--
+     --><!--
+       --><li><a href="/tag">标签</a></li><!--
+     --><!--
+       --><li><a href="/404/">公益页面</a></li><!--
+     --><!--
+       --><li><a href="/search/">搜索</a></li><!--
+     -->
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+    </div>
+    <!-- styles -->
+
+
+
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+
+
+    <!-- jquery -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+
+
+
+<!-- clipboard -->
+
+  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
+  
+  <script type="text/javascript">
+  $(function() {
+    // copy-btn HTML
+    var btn = "<span class=\"btn-copy tooltipped tooltipped-sw\" aria-label=\"复制到粘贴板！\">";
+    btn += '<i class="fa-regular fa-clone"></i>';
+    btn += '</span>';
+    // mount it!
+    $(".highlight table").before(btn);
+    var clip = new ClipboardJS('.btn-copy', {
+      text: function(trigger) {
+        return Array.from(trigger.nextElementSibling.querySelectorAll('.code')).reduce((str,it)=>str+it.innerText+'\n','')
+      }
+    });
+    clip.on('success', function(e) {
+      e.trigger.setAttribute('aria-label', "复制成功！");
+      e.clearSelection();
+    })
+  })
+  </script>
+
+
+<script src="/js/main.js"></script>
+
+<!-- search -->
+
+<!-- Baidu Analytics -->
+
+<!-- Cloudflare Analytics -->
+
+<!-- Disqus Comments -->
+
+<!-- utterances Comments -->
+
+</body>
+</html>
