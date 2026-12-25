@@ -1,67 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>构建 C# 应用程序</title>
-    <url>//readingnotes/procsharp10withdotnet6/chapter02/</url>
-    <content><![CDATA[.NET CLI（命令行界面）的使用现代.NET使用一个跨平台的CLI命令行工具dotnet。
-查看.NET环境信息查看当前.NET信息dotnet --info
-
-.NET SDK: Version:           11.0.101 Commit:            d203efbcc9 Workload version:  11.0.100-manifests.3f03c532 MSBuild version:   18.12.4-1.26569.104+d203efbccRuntime Environment: OS Name:     pop OS Version:  24.04 OS Platform: Linux RID:         ubuntu.24.04-x64 Base Path:   /usr/lib/dotnet/sdk/11.0.101.NET workloads installed:There are no installed workloads to display.Configured to use workload sets when installing new manifests.No workload sets are installed. Run &quot;dotnet workload restore&quot; to install a workload set.Host:  Version:      11.0.1  Architecture: x64  Commit:       d203efbcc9.NET SDKs installed:  8.0.134 [/usr/lib/dotnet/sdk]  10.0.116 [/usr/lib/dotnet/sdk]  11.0.101 [/usr/lib/dotnet/sdk].NET runtimes installed:  Microsoft.AspNetCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]  Microsoft.AspNetCore.App 10.0.16 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]  Microsoft.AspNetCore.App 11.0.1 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]  Microsoft.NETCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]  Microsoft.NETCore.App 10.0.16 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]  Microsoft.NETCore.App 11.0.1 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]Other architectures found:  NoneEnvironment variables:  DOTNET_BUNDLE_EXTRACT_BASE_DIR           [/home/billtsui/.cache/dotnet_bundle_extract]global.json file:  Not foundLearn more:  https://aka.ms/dotnet/infoDownload .NET:  https://aka.ms/dotnet/download
-
-查看已安装的sdkdotnet --list-sdks
-
-8.0.134 [/usr/lib/dotnet/sdk]10.0.116 [/usr/lib/dotnet/sdk]11.0.101 [/usr/lib/dotnet/sdk]
-
-查看已安装的runtimedotnet --list-runtims
-
-Microsoft.AspNetCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]Microsoft.AspNetCore.App 10.0.16 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]Microsoft.AspNetCore.App 11.0.1 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]Microsoft.NETCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]Microsoft.NETCore.App 10.0.16 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]Microsoft.NETCore.App 11.0.1 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]
-
-其他命令解决方案相关的命令这块建议还是使用IDE创建，因为创建解决方案和项目的参数太多，不容易记住。
-dotnet new slndotnet new console
-
-项目构建、运行与清理这些命令在非Windows下非常常用，打开终端执行很方便，建议记住。
-dotnet restore #还原NuGet包dotnet build   #编译dotnet run     #编译并执行dotnet clean   #清理输出目录
-
-添加项目引用dotnet add reference #添加项目引用dotnet add package   #添加NuGet包
-
-开发工具原书介绍了 Visual Studio 和 Visual Studio Code。这里我想介绍另外两个感觉还不错的开发工具。
-Passenger一个开源、免费的跨平台(Windows、macOS、Linux).NET IDE，官网在 ➡ 这里，GitHub主页在 ➡ 这里。这是一款用 C# 开发的IDE，原生UI，不像 VS Code 一样跑在 Electron 上，Passenger 的内存占用相当少。常用的项目模板均支持，支持XAML可视化开发，使用体验非常棒！
-RiderJetBrain 的 Rider，一款商用的IDE，官网在 ➡ 这里，也是一个跨三平台的IDE，功能齐全、强大。就是内存占用比较大，安装空间也非常大，在我的 POP!_OS 24.04 上使用了 7G+ 的空间。这个IDE面向非商业用途是免费的，可以在官网上自己申请授权码激活，申请一次的有效期为一年，到期后需要再次申请。
-]]></content>
-      <categories>
-        <category>读书笔记</category>
-      </categories>
-      <tags>
-        <tag>Pro C# 10 with .NET 6</tag>
-        <tag>C#</tag>
-        <tag>.NET 6</tag>
-        <tag>读书笔记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Pro C# 10 with .NET 6 读书笔记</title>
-    <url>//readingnotes/procsharp10withdotnet6/procsharp10withdotnet6/</url>
-    <content><![CDATA[这本书的中文版已由清华大学出版社于2026年3月出版，JD有售，👉C#和.NET高级编程（第11版）。分为上、中、下三册，价格超出了我的预算。所以我选择看英文版，z-library有下载，😄。读这本书有两个目的：
-
-提升一下英语阅读能力。
-复习一下C# 10和.NET 6，接着再看一下.NET后续版本的新特性。
-
-为什么选这本书呢？首先这本书在 Amazon 上是.NET分类以及C#分类下评分人数比较多、评分比较高一本。其次因为这本书是 Pro C# 系列的最新作，2022年出版的。由于.NET 5之后的版本更新比较频繁，截至今天[2026-12-14]，.NET 11已经发布了。由于版本发布的过快，导致相关的书籍出版速度跟不上，这本书是比较系统的介绍现代 .NET 的书了。
-这本书一共9个部分，34个章节，涵盖了C# 10从基础到进阶再到高级所有的内容。还包括ADO.NET、Entity Framework Core、ASP.NET Core、Blazor、WPF等内容。由于这本书内容比较多，我打算按照对应的部分来写读书笔记，方便以后查阅。
-本书的读书计划是2026年12月14日 – 2027年3月13日,共计3个月。笔记按照章节分组，链接会附加在下面。
-第一章 C# 和 .NET 6 基础
-]]></content>
-      <categories>
-        <category>读书笔记</category>
-      </categories>
-      <tags>
-        <tag>Pro C# 10 with .NET 6</tag>
-        <tag>C#</tag>
-        <tag>.NET 6</tag>
-        <tag>读书笔记</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>单人自驾1.3万公里行记</title>
     <url>//life/selfdriving/</url>
     <content><![CDATA[ 没有什么能够阻挡，你对自由的向往。许巍 —《蓝莲花》
@@ -351,6 +290,68 @@ BCL与工具BCL（Base Class Library）
 程序集查看工具
 常用的反编译&#x2F;查看工具（如ildasm.exe或开源跨平台的ILSpy）直接检视程序集内部的清单、元数据与 CIL指令，我最常用的是ILSpy。
 
+]]></content>
+      <categories>
+        <category>读书笔记</category>
+      </categories>
+      <tags>
+        <tag>Pro C# 10 with .NET 6</tag>
+        <tag>C#</tag>
+        <tag>.NET 6</tag>
+        <tag>读书笔记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>构建 C# 应用程序</title>
+    <url>//readingnotes/procsharp10withdotnet6/chapter02/</url>
+    <content><![CDATA[.NET CLI（命令行界面）的使用现代.NET使用一个跨平台的CLI命令行工具dotnet。
+查看.NET环境信息查看当前.NET信息dotnet --info
+
+.NET SDK: Version:           11.0.101 Commit:            d203efbcc9 Workload version:  11.0.100-manifests.3f03c532 MSBuild version:   18.12.4-1.26569.104+d203efbccRuntime Environment: OS Name:     pop OS Version:  24.04 OS Platform: Linux RID:         ubuntu.24.04-x64 Base Path:   /usr/lib/dotnet/sdk/11.0.101.NET workloads installed:There are no installed workloads to display.Configured to use workload sets when installing new manifests.No workload sets are installed. Run &quot;dotnet workload restore&quot; to install a workload set.Host:  Version:      11.0.1  Architecture: x64  Commit:       d203efbcc9.NET SDKs installed:  8.0.134 [/usr/lib/dotnet/sdk]  10.0.116 [/usr/lib/dotnet/sdk]  11.0.101 [/usr/lib/dotnet/sdk].NET runtimes installed:  Microsoft.AspNetCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]  Microsoft.AspNetCore.App 10.0.16 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]  Microsoft.AspNetCore.App 11.0.1 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]  Microsoft.NETCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]  Microsoft.NETCore.App 10.0.16 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]  Microsoft.NETCore.App 11.0.1 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]Other architectures found:  NoneEnvironment variables:  DOTNET_BUNDLE_EXTRACT_BASE_DIR           [/home/billtsui/.cache/dotnet_bundle_extract]global.json file:  Not foundLearn more:  https://aka.ms/dotnet/infoDownload .NET:  https://aka.ms/dotnet/download
+
+查看已安装的sdkdotnet --list-sdks
+
+8.0.134 [/usr/lib/dotnet/sdk]10.0.116 [/usr/lib/dotnet/sdk]11.0.101 [/usr/lib/dotnet/sdk]
+
+查看已安装的runtimedotnet --list-runtims
+
+Microsoft.AspNetCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]Microsoft.AspNetCore.App 10.0.16 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]Microsoft.AspNetCore.App 11.0.1 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]Microsoft.NETCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]Microsoft.NETCore.App 10.0.16 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]Microsoft.NETCore.App 11.0.1 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]
+
+其他命令解决方案相关的命令这块建议还是使用IDE创建，因为创建解决方案和项目的参数太多，不容易记住。
+dotnet new slndotnet new console
+
+项目构建、运行与清理这些命令在非Windows下非常常用，打开终端执行很方便，建议记住。
+dotnet restore #还原NuGet包dotnet build   #编译dotnet run     #编译并执行dotnet clean   #清理输出目录
+
+添加项目引用dotnet add reference #添加项目引用dotnet add package   #添加NuGet包
+
+开发工具原书介绍了 Visual Studio 和 Visual Studio Code。这里我想介绍另外两个感觉还不错的开发工具。
+Passenger一个开源、免费的跨平台(Windows、macOS、Linux).NET IDE，官网在 ➡ 这里，GitHub主页在 ➡ 这里。这是一款用 C# 开发的IDE，原生UI，不像 VS Code 一样跑在 Electron 上，Passenger 的内存占用相当少。常用的项目模板均支持，支持XAML可视化开发，使用体验非常棒！
+RiderJetBrain 的 Rider，一款商用的IDE，官网在 ➡ 这里，也是一个跨三平台的IDE，功能齐全、强大。就是内存占用比较大，安装空间也非常大，在我的 POP!_OS 24.04 上使用了 7G+ 的空间。这个IDE面向非商业用途是免费的，可以在官网上自己申请授权码激活，申请一次的有效期为一年，到期后需要再次申请。
+]]></content>
+      <categories>
+        <category>读书笔记</category>
+      </categories>
+      <tags>
+        <tag>Pro C# 10 with .NET 6</tag>
+        <tag>C#</tag>
+        <tag>.NET 6</tag>
+        <tag>读书笔记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Pro C# 10 with .NET 6 读书笔记</title>
+    <url>//readingnotes/procsharp10withdotnet6/procsharp10withdotnet6/</url>
+    <content><![CDATA[这本书的中文版已由清华大学出版社于2026年3月出版，JD有售，👉C#和.NET高级编程（第11版）。分为上、中、下三册，价格超出了我的预算。所以我选择看英文版，z-library有下载，😄。读这本书有两个目的：
+
+提升一下英语阅读能力。
+复习一下C# 10和.NET 6，接着再看一下.NET后续版本的新特性。
+
+为什么选这本书呢？首先这本书在 Amazon 上是.NET分类以及C#分类下评分人数比较多、评分比较高一本。其次因为这本书是 Pro C# 系列的最新作，2022年出版的。由于.NET 5之后的版本更新比较频繁，截至今天[2026-12-14]，.NET 11已经发布了。由于版本发布的过快，导致相关的书籍出版速度跟不上，这本书是比较系统的介绍现代 .NET 的书了。
+这本书一共9个部分，34个章节，涵盖了C# 10从基础到进阶再到高级所有的内容。还包括ADO.NET、Entity Framework Core、ASP.NET Core、Blazor、WPF等内容。由于这本书内容比较多，我打算按照对应的部分来写读书笔记，方便以后查阅。
+本书的读书计划是2026年12月14日 – 2027年3月13日,共计3个月。笔记按照章节分组，链接会附加在下面。
+第一章 C# 和 .NET 6 基础
+第二章 构建 C# 应用程序
 ]]></content>
       <categories>
         <category>读书笔记</category>
